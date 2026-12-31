@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeetingMate — your next meeting in the menu bar, one key to join</title>
+<meta name="description" content="MeetingMate is a free macOS menu-bar app that counts down to your next meeting and joins the call with one shortcut. Works with Zoom, Teams, Google Meet and more, using the calendars already on your Mac.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="theme-color" content="#070d1f">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script>try{var t=localStorage.getItem('theme-meetingmate');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<canvas id="neurons" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"><span>MeetingMate</span></a>
+  <nav>
+    <a href="#try">Try it</a>
+    <a href="#features">Features</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#install">Install</a>
+    <button id="theme" class="ghost" aria-label="Toggle light and dark theme">Theme</button>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">macOS menu-bar app · free · private</p>
+    <h1 class="headline">Never <span class="grad">scramble</span> for the join link again.</h1>
+    <p class="lead">Your next meeting counts down right in the menu bar. Press <kbd>⌥</kbd><kbd>⌘</kbd><kbd>J</kbd> and the call opens. Zoom, Teams, Google Meet, Webex and more, straight from the calendars already on your Mac.</p>
+    <div class="cta">
+      <a class="btn big" href="#download">Download for Mac</a>
+      <a class="btn big outline" href="#try">Try it in your browser</a>
+    </div>
+    <p class="fine">Apple Silicon &amp; Intel · macOS 13 or later · under 1 MB</p>
+  </div>
+  <div class="stage" aria-label="Animated preview of MeetingMate">
+    <img class="hero-icon" src="assets/icon.png" alt="" width="230" height="230">
+    <div class="popup">
+      <div class="p-search strip"><span id="typed"></span></div>
+      <ul id="results"></ul>
+      <div class="p-foot"><span><kbd>J</kbd> join</span><span><kbd>⌥⌘J</kbd> from anywhere</span><span>3 meetings · 2h booked</span></div>
+    </div>
+    <div class="orbit o1">⌥⌘J joins</div>
+    <div class="orbit o2">Zoom · Teams · Meet</div>
+    <div class="orbit o3">Day at a glance</div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <div class="stat"><b data-count="9">0</b><span>call services recognised</span></div>
+  <div class="stat"><b data-count="1">0</b><span>shortcut: ⌥⌘J joins</span></div>
+  <div class="stat"><b data-count="5" data-suffix="m">0</b><span>minutes before, the next meeting takes over</span></div>
+  <div class="stat"><b data-count="0">0</b><span>accounts, logins or telemetry</span></div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><kbd>⌥⌘J</kbd><span>join</span><kbd>J</kbd><span>join (popup)</span><kbd>Zoom</kbd><span>detected</span><kbd>Teams</kbd><span>detected</span><kbd>Meet</kbd><span>detected</span><kbd>Webex</kbd><span>detected</span><kbd>⌥⌘J</kbd><span>join</span><kbd>J</kbd><span>join (popup)</span><kbd>Zoom</kbd><span>detected</span><kbd>Teams</kbd><span>detected</span><kbd>Meet</kbd><span>detected</span><kbd>Webex</kbd><span>detected</span></div></div>
+
+<section id="try" class="block">
+  <h2>Paste an invite. <span class="grad">Get the join link.</span></h2>
+  <p class="sub">MeetingMate scans each event&rsquo;s link, location and notes. Try the same detection here with a sample invite, or paste your own text. Nothing leaves this page.</p>
+  <div class="two">
+    <div class="play-col">
+      <label for="inv">Invite text</label>
+      <textarea id="inv" spellcheck="false"></textarea>
+      <div class="row"><button class="chip" data-s="zoom">Zoom</button><button class="chip" data-s="teams">Teams via Outlook SafeLinks</button><button class="chip" data-s="meet">Google Meet</button><button class="chip" data-s="none">No link</button></div>
+    </div>
+    <div class="play-col">
+      <label>Detected</label>
+      <div id="det" class="out-box"></div>
+      <div class="row"><span id="svc" class="badge" hidden></span><button id="joinBtn" class="btn small" disabled>Join (demo)</button></div>
+      <div id="toast" class="toast"></div>
+    </div>
+  </div>
+  <h3 class="mini">What the menu bar says</h3>
+  <div class="play-col">
+    <label for="mins">Minutes until your next meeting: <b id="mv">4</b></label>
+    <input id="mins" type="range" min="0" max="320" value="4">
+    <div id="mbar" class="bigtext"></div>
+    <p class="fine">An illustration of the rules: starting now, then minutes, then hours, then a clock time.</p>
+  </div>
+</section>
+
+<section id="features" class="block">
+  <h2>Your whole day, <span class="grad">at a glance</span></h2>
+  <div class="grid">
+    <article class="card"><h3>Menu-bar countdown</h3><p>&ldquo;Standup in 4m&rdquo;, &ldquo;Design review · 20m left&rdquo;, &ldquo;Offsite at 3:30 PM&rdquo;. Always the one thing you need.</p></article>
+    <article class="card"><h3>One-key join</h3><p><kbd>⌥⌘J</kbd> from any app opens the meeting in progress, or the next one starting within 15 minutes.</p></article>
+    <article class="card"><h3>Day at a glance</h3><p>Today&rsquo;s agenda with calendar colours, a NOW marker with progress, &ldquo;3 meetings · 2h booked&rdquo; and &ldquo;Free for 25m&rdquo;.</p></article>
+    <article class="card"><h3>Finds the call link</h3><p>Zoom, Teams, Meet, Webex, GoTo, Whereby, BlueJeans, Chime and Jitsi. It even unwraps Outlook SafeLinks.</p></article>
+    <article class="card"><h3>Gentle reminder</h3><p>Optional notification one minute before. Click it to join.</p></article>
+    <article class="card"><h3>Your calendars, your choice</h3><p>Pick which calendars count and whether declined or solo events show up.</p></article>
+    <article class="card"><h3>Takes over when it matters</h3><p>Within 5 minutes of the next meeting, it replaces the current one in the menu bar.</p></article>
+    <article class="card"><h3>Starts with your Mac</h3><p>Launch at login, quiet in the menu bar, one tiny window when you click.</p></article>
+    <article class="card"><h3>Private by design</h3><p>It reads your calendar locally through macOS. Nothing leaves your Mac.</p></article>
+  </div>
+</section>
+
+<section id="calendar" class="block privacy">
+  <h2>Works with <span class="grad">the calendars you already have</span></h2>
+  <ul class="checks">
+    <li><b>Google Calendar, iCloud, Exchange / Outlook:</b> if the account is in macOS Calendar, MeetingMate sees it.</li>
+    <li>Not set up yet? Open System Settings &rarr; Internet Accounts, add your account and switch on <i>Calendars</i>.</li>
+    <li>MeetingMate reads events locally through macOS. No sign-in, no servers, no copies.</li>
+    <li>It asks for Calendar access the first time you open it. That&rsquo;s the only permission it needs.</li>
+  </ul>
+</section>
+
+<section id="download" class="block dl">
+  <img src="assets/icon.png" alt="" width="96" height="96">
+  <h2>Get MeetingMate</h2>
+  <p class="sub">Free for Mac. Drag to Applications, allow Calendar access, and press <kbd>⌥⌘J</kbd> when it&rsquo;s time.</p>
+  <a class="btn big" id="dmg" href="https://github.com/avinashbhatv/meetingmate/releases/latest/download/MeetingMate.dmg" download>Download MeetingMate.dmg</a>
+  <p class="fine">Version 1.0.0 · macOS 13+ · Apple Silicon &amp; Intel</p>
+  <div class="sha">
+    <span class="sha-label">SHA-256</span>
+    <code id="sha">5611a9aa4571ec43fea4c7be2757ca186a49cb7a226e8736f28b3d9771cc4b19</code>
+    <button id="copySha" class="chip" type="button">Copy</button>
+  </div>
+  <p class="fine">Verify before you open it: <code>shasum -a 256 ~/Downloads/MeetingMate.dmg</code> should print the same value.</p>
+  <p class="fine win"><b>Windows or Linux?</b> Not yet. MeetingMate is a native macOS app.</p>
+</section>
+
+<section id="install" class="block">
+  <h2>Install in <span class="grad">three moves</span></h2>
+  <ol class="steps">
+    <li><b>Drag</b><span>Open the DMG and drag MeetingMate into Applications.</span></li>
+    <li><b>Open once</b><span>macOS may say it&rsquo;s from an unidentified developer, because the app isn&rsquo;t notarized by Apple yet. Right-click MeetingMate, choose <i>Open</i>, then <i>Open</i> again. You only do this once.</span></li>
+    <li><b>Allow Calendar</b><span>Say yes to the Calendar prompt, so MeetingMate can read your events. Then watch the next meeting appear in the menu bar.</span></li>
+  </ol>
+  <h3 class="mini">Questions</h3>
+  <details><summary>macOS says it can&rsquo;t be opened</summary><p>Right-click the app and choose Open. On macOS 15 you can also go to System Settings &rarr; Privacy &amp; Security and click <i>Open Anyway</i>. Or run <code>xattr -dr com.apple.quarantine /Applications/MeetingMate.app</code> in Terminal.</p></details>
+  <details><summary>How do I know the download is genuine?</summary><p>Compare its SHA-256 checksum with the one shown above the download button (and in the release notes on GitHub). Run <code>shasum -a 256 ~/Downloads/MeetingMate.dmg</code> in Terminal. If the values differ, don&rsquo;t open the file.</p></details>
+  <details><summary>Does it work with Google Calendar?</summary><p>Yes, through macOS Calendar. Add your Google account in System Settings &rarr; Internet Accounts, enable Calendars, and tick it in MeetingMate&rsquo;s settings.</p></details>
+  <details><summary>It asks for Calendar access again after an update</summary><p>Updates signed ad-hoc look like a new app to macOS. Allow it again, or switch it on in System Settings &rarr; Privacy &amp; Security &rarr; Calendars.</p></details>
+  <details><summary>No join link is shown for a meeting</summary><p>MeetingMate looks in the event&rsquo;s URL, location and notes. If the invite has no recognised link, there is nothing to join.</p></details>
+</section>
+</main>
+
+<footer>
+  <span class="pill">© 2026 - Avinash Bhat</span>
+  <p>MeetingMate is a personal project. Not affiliated with Apple.</p>
+</footer>
+<script src="common.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
